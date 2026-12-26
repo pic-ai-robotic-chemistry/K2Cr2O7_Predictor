@@ -1,4 +1,4 @@
-"""Load the fitted model and predict from pH, a and R_over_G; no website required."""
+"""Estimate Cr(VI) species concentrations (mM) from pH and image color features."""
 import argparse
 from pathlib import Path
 import joblib
@@ -9,9 +9,12 @@ ROOT = Path(__file__).resolve().parent
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--input', type=Path, default=ROOT / 'datasets/test_data.csv')
-    parser.add_argument('--model', type=Path, default=ROOT / 'models/species_model.joblib')
-    parser.add_argument('--output', type=Path)
+    parser.add_argument('--input', type=Path, default=ROOT / 'datasets/test_data.csv',
+                        help='CSV with pH, a, and R_over_G (default: datasets/test_data.csv).')
+    parser.add_argument('--model', type=Path, default=ROOT / 'models/species_model.joblib',
+                        help='Trusted joblib model (default: models/species_model.joblib).')
+    parser.add_argument('--output', type=Path,
+                        help='Save predictions to this CSV file in addition to printing them.')
     args = parser.parse_args()
     package = joblib.load(args.model)  # Only load trusted serialized models.
     frame = pd.read_csv(args.input)
